@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | The Cozy Cafe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        <span class="logo-icon">☕</span>
+        <span>The Cozy <strong>Cafe.</strong></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="my-orders.html">My Orders</a>
+        <a href="reservations.html">Reservations</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <a href="checkout.html" class="nav-button">Order Online ↗</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+    </button>
+
+</header>
+
+
+<!-- GALLERY HERO -->
+<section class="gallery-hero">
+
+    <div class="gallery-hero-content">
+
+        <span class="gallery-tag">A GLIMPSE OF OUR WORLD</span>
+
+        <h1>Moments Made <span>Cozy.</span></h1>
+
+        <p>
+            From the first sip of coffee to the sweetest desserts,
+            take a little look inside our happy place.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY INTRO -->
+<section class="gallery-intro">
+
+    <span class="section-tag">LIFE AT THE CAFE</span>
+
+    <h2>Little Moments, <span>Big Memories.</span></h2>
+
+    <p>
+        Every corner has a story, every cup has a feeling
+        and every visit becomes a memory.
+    </p>
+
+</section>
+
+
+<!-- GALLERY FILTERS -->
+<section class="gallery-section">
+
+    <div class="gallery-filters">
+
+        <button class="gallery-filter active" data-filter="all">All</button>
+
+        <button class="gallery-filter" data-filter="coffee">Coffee</button>
+
+        <button class="gallery-filter" data-filter="food">Food & Desserts</button>
+
+        <button class="gallery-filter" data-filter="ambience">Cafe Ambience</button>
+
+    </div>
+
+
+    <!-- GALLERY GRID -->
+    <div class="gallery-grid">
+
+        <div class="gallery-item gallery-large" data-category="coffee">
+            <img src="css/js/images/gallery/coffee-1.jpg" alt="Freshly brewed coffee">
+            <div class="gallery-overlay">
+                <span>Coffee Moments</span>
+                <h3>Made With Love.</h3>
+            </div>
+        </div>
+
+
+        <div class="gallery-item" data-category="food">
+            <img src="css/js/images/gallery/dessert-1.jpg" alt="Chocolate dessert">
+            <div class="gallery-overlay">
+                <span>Sweet Treats</span>
+                <h3>A Little Sweetness.</h3>
+            </div>
+        </div>
+
+
+        <div class="gallery-item" data-category="ambience">
+            <img src="css/js/images/gallery/cafe-1.jpg" alt="Cozy cafe interior">
+            <div class="gallery-overlay">
+                <span>Our Space</span>
+                <h3>Your Cozy Corner.</h3>
+            </div>
+        </div>
+
+
+        <div class="gallery-item" data-category="coffee">
+            <img src="css/js/images/gallery/coffee-2.jpg" alt="Coffee art">
+            <div class="gallery-overlay">
+                <span>Freshly Brewed</span>
+                <h3>Love In Every Sip.</h3>
+            </div>
+        </div>
+
+
+        <div class="gallery-item" data-category="food">
+            <img src="css/js/images/gallery/food-1.jpg" alt="Freshly prepared cafe food">
+            <div class="gallery-overlay">
+                <span>Fresh & Delicious</span>
+                <h3>Made To Enjoy.</h3>
+            </div>
+        </div>
+
+
+        <div class="gallery-item" data-category="ambience">
+            <img src="css/js/images/gallery/cafe-2.jpg" alt="Warm cafe atmosphere">
+            <div class="gallery-overlay">
+                <span>Warm Corners</span>
+                <h3>Stay A Little Longer.</h3>
+            </div>
+        </div>
+
+
+        <div class="gallery-item gallery-wide" data-category="food">
+            <img src="css/js/images/gallery/dessert-2.jpg" alt="Cafe bakery and desserts">
+            <div class="gallery-overlay">
+                <span>Fresh From Our Kitchen</span>
+                <h3>Happiness On A Plate.</h3>
+            </div>
+        </div>
+
+
+        <div class="gallery-item" data-category="coffee">
+            <img src="css/js/images/gallery/coffee-3.jpg" alt="Hot latte coffee">
+            <div class="gallery-overlay">
+                <span>Coffee Love</span>
+                <h3>One More Cup?</h3>
+            </div>
+        </div>
+
+
+        <div class="gallery-item" data-category="ambience">
+            <img src="css/js/images/gallery/cafe-3.jpg" alt="Cafe seating area">
+            <div class="gallery-overlay">
+                <span>Our Little World</span>
+                <h3>Come Feel At Home.</h3>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY CTA -->
+<section class="gallery-cta">
+
+    <span class="section-tag">YOUR STORY STARTS HERE</span>
+
+    <h2>Come Make Some <span>Memories.</span></h2>
+
+    <p>
+        Your favourite coffee is waiting.
+        We'd love to see you at The Cozy Cafe.
+    </p>
+
+    <a href="reservations.html" class="primary-btn">
+        Reserve Your Table ↗
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">☕</span>
+                <span>The Cozy <strong>Cafe.</strong></span>
+            </a>
+
+            <p>
+                A little corner of comfort, coffee and conversations.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="index.html">Home</a>
+            <a href="menu.html">Our Menu</a>
+            <a href="about.html">About Us</a>
+            <a href="gallery.html">Gallery</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Visit Us</h3>
+
+            <p>Monday – Sunday</p>
+            <p>9:00 AM – 10:00 PM</p>
+            <a href="contact.html">Contact Us</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+        © 2026 The Cozy Cafe. Made with ♡ and coffee.
+    </div>
+
+</footer>
+
+
+<script src="css/js/script.js"></script>
+
+<script>
+
+// GALLERY FILTER
+
+const galleryFilters = document.querySelectorAll(".gallery-filter");
+
+const galleryItems = document.querySelectorAll(".gallery-item");
+
+galleryFilters.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        galleryFilters.forEach(filter => {
+            filter.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        const selectedCategory = this.dataset.filter;
+
+        galleryItems.forEach(item => {
+
+            if (
+                selectedCategory === "all" ||
+                item.dataset.category === selectedCategory
+            ) {
+
+                item.style.display = "block";
+
+            } else {
+
+                item.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

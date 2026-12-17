@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | The Cozy Cafe</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .orders-hero {
+            padding: 75px 20px;
+            text-align: center;
+            background: var(--beige);
+        }
+
+        .orders-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .orders-hero p {
+            color: var(--muted);
+        }
+
+        .orders-section {
+            padding: 65px 7%;
+            background: var(--bg);
+            min-height: 60vh;
+        }
+
+        .orders-container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .orders-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .orders-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            font-size: 28px;
+        }
+
+        .orders-count {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .order-card {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 18px rgba(56, 41, 31, 0.04);
+        }
+
+        .order-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .order-card-header h3 {
+            color: var(--dark);
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .order-date {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .order-status {
+            background: #E5EBDD;
+            color: #58734F;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .order-items-list {
+            padding: 15px 0;
+        }
+
+        .order-item-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .order-card-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 17px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .order-total {
+            color: var(--dark);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .view-order-btn {
+            padding: 10px 19px;
+            background: var(--brown);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .view-order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(121, 86, 63, 0.2);
+        }
+
+        .empty-orders {
+            text-align: center;
+            background: var(--cream);
+            padding: 65px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .empty-orders .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty-orders h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .empty-orders p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .shop-now-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: var(--brown);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .order-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(35, 25, 18, 0.65);
+            z-index: 9999;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .order-modal.active {
+            display: flex;
+        }
+
+        .order-modal-content {
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: var(--cream);
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            border: none;
+            background: none;
+            font-size: 27px;
+            cursor: pointer;
+            color: var(--brown);
+        }
+
+        .modal-details p {
+            padding: 9px 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .modal-details strong {
+            color: var(--dark);
+        }
+
+        @media (max-width: 600px) {
+            .orders-hero h1 {
+                font-size: 32px;
+            }
+
+            .orders-section {
+                padding: 45px 18px;
+            }
+
+            .order-card {
+                padding: 18px;
+            }
+
+            .order-modal-content {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="orders-hero">
+        <h1>My Orders</h1>
+        <p>Every order is made with a little love and a lot of coffee.</p>
+    </section>
+
+    <section class="orders-section">
+        <div class="orders-container">
+
+            <div class="orders-heading">
+                <h2>Your Order History</h2>
+                <span class="orders-count" id="ordersCount">0 Orders</span>
+            </div>
+
+            <div id="ordersList"></div>
+
+        </div>
+    </section>
+    <div class="back-home-wrapper">
+    <a href="index.html" class="back-home-btn">
+        ← Back to Home
+    </a>
+</div>
+    <div class="order-modal" id="orderModal">
+        <div class="order-modal-content">
+
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <button class="close-modal" id="closeModal">×</button>
+            </div>
+
+            <div class="modal-details" id="modalDetails"></div>
+
+        </div>
+    </div>
+
+    <script>
+        const orders = JSON.parse(
+            localStorage.getItem("cozyCafeOrders")
+        ) || [];
+
+        const ordersList = document.getElementById("ordersList");
+        const ordersCount = document.getElementById("ordersCount");
+
+        ordersCount.textContent =
+            orders.length + (orders.length === 1 ? " Order" : " Orders");
+
+        if (orders.length === 0) {
+
+            ordersList.innerHTML = `
+                <div class="empty-orders">
+                    <div class="empty-icon">☕</div>
+                    <h3>No Orders Yet!</h3>
+                    <p>Your delicious cafe journey starts here.</p>
+                    <a href="menu.html" class="shop-now-btn">
+                        Explore Our Menu
+                    </a>
+                </div>
+            `;
+
+        } else {
+
+            ordersList.innerHTML = orders.map((order, index) => {
+
+                const items = order.items || [];
+
+                const subtotal = Number(order.subtotal) ||
+                    items.reduce((sum, item) =>
+                        sum + Number(item.price) * Number(item.quantity), 0
+                    );
+
+                const delivery = Number(order.delivery ?? 40);
+                const total = Number(order.total) || subtotal + delivery;
+
+                const itemNames = items.map(item =>
+                    `${item.name} × ${item.quantity}`
+                ).join(", ");
+
+                return `
+                    <div class="order-card">
+
+                        <div class="order-card-header">
+                            <div>
+                                <h3>Order #${order.orderNumber || "N/A"}</h3>
+                                <span class="order-date">
+                                    ${order.orderDate || "Recently placed"}
+                                </span>
+                            </div>
+
+                            <span class="order-status">Placed</span>
+                        </div>
+
+                        <div class="order-items-list">
+                            <div class="order-item-row">
+                                <span>${itemNames || "Order items"}</span>
+                            </div>
+                        </div>
+
+                        <div class="order-card-footer">
+                            <span class="order-total">₹${total}</span>
+
+                            <button
+                                class="view-order-btn"
+                                onclick="viewOrder(${index})">
+                                View Details
+                            </button>
+                        </div>
+
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function viewOrder(index) {
+
+            const order = orders[index];
+
+            const items = order.items || [];
+
+            const subtotal = Number(order.subtotal) ||
+                items.reduce((sum, item) =>
+                    sum + Number(item.price) * Number(item.quantity), 0
+                );
+
+            const delivery = Number(order.delivery ?? 40);
+            const total = Number(order.total) || subtotal + delivery;
+
+            document.getElementById("modalDetails").innerHTML = `
+                <p><strong>Order ID:</strong> ${order.orderNumber || "N/A"}</p>
+                <p><strong>Customer:</strong> ${order.customerName || "N/A"}</p>
+                <p><strong>Phone:</strong> ${order.customerPhone || "N/A"}</p>
+                <p><strong>Email:</strong> ${order.customerEmail || "N/A"}</p>
+                <p><strong>Address:</strong> ${order.address || order.customerAddress || "N/A"}</p>
+                <p><strong>City:</strong> ${order.city || order.customerCity || "N/A"}</p>
+                <p><strong>Payment:</strong> ${order.paymentMethod || "N/A"}</p>
+                <hr>
+                <h3>Items</h3>
+                ${items.map(item => `
+                    <p>${item.name} × ${item.quantity} — ₹${item.price * item.quantity}</p>
+                `).join("")}
+                <hr>
+                <p><strong>Subtotal:</strong> ₹${subtotal}</p>
+                <p><strong>Delivery:</strong> ₹${delivery}</p>
+                <p><strong>Total:</strong> ₹${total}</p>
+            `;
+
+            document.getElementById("orderModal").classList.add("active");
+        }
+
+        document.getElementById("closeModal").addEventListener("click", () => {
+            document.getElementById("orderModal").classList.remove("active");
+        });
+
+        document.getElementById("orderModal").addEventListener("click", (event) => {
+            if (event.target.id === "orderModal") {
+                event.currentTarget.classList.remove("active");
+            }
+        });
+    </script>
+
+</body>
+</html>

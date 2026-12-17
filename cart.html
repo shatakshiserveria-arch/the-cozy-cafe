@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Cart | The Cozy Cafe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        <span class="logo-icon">☕</span>
+        The Cozy <strong>Cafe.</strong>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reservations.html">Reservations</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <a href="cart.html" class="cart-nav-link">
+        Cart <span class="cart-count" id="navCartCount">0</span>
+    </a>
+
+    <a href="reservations.html" class="nav-button">Book a Table</a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+</header>
+
+
+<!-- CART HERO -->
+
+<section class="cart-hero">
+
+    <span class="eyebrow">YOUR COZY ORDER</span>
+
+    <h1>Your Shopping <em>Cart.</em></h1>
+
+    <p>A little happiness is just a few clicks away.</p>
+
+</section>
+
+
+<!-- CART CONTENT -->
+
+<section class="shopping-cart-section">
+
+    <div class="shopping-cart-container">
+
+        <div class="cart-products-area">
+
+            <div class="cart-heading">
+                <h2>Your Items</h2>
+                <a href="menu.html">← Continue Shopping</a>
+            </div>
+
+            <div id="cartPageItems"></div>
+
+        </div>
+
+
+        <!-- ORDER SUMMARY -->
+
+        <aside class="order-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="cartSubtotal">₹0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery</span>
+                <strong id="deliveryCharge">₹0</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row summary-total">
+                <span>Total</span>
+                <strong id="cartGrandTotal">₹0</strong>
+            </div>
+
+            <button class="checkout-btn" id="checkoutBtn">
+                Proceed to Checkout →
+            </button>
+
+            <p class="checkout-note">
+                ♡ Freshly prepared with love.
+            </p>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+
+            <a href="index.html" class="logo footer-logo">
+                ☕ The Cozy <strong>Cafe.</strong>
+            </a>
+
+            <p>
+                A little corner of comfort, serving good coffee
+                and creating beautiful moments.
+            </p>
+
+        </div>
+
+        <div class="footer-column">
+            <h4>Explore</h4>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="menu.html">Our Menu</a>
+            <a href="gallery.html">Gallery</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Quick Links</h4>
+            <a href="reservations.html">Reservations</a>
+            <a href="cart.html">Your Cart</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Visit Us</h4>
+            <p>Monday – Sunday</p>
+            <p>9:00 AM – 10:00 PM</p>
+            <p>Come enjoy a cozy moment with us.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 The Cozy Cafe. All Rights Reserved.</p>
+        <p>Made with ♡ and coffee.</p>
+    </div>
+
+</footer>
+
+
+<script src="css/js/script.js"></script>
+
+<script>
+
+// ==========================================
+// CART PAGE JAVASCRIPT
+// ==========================================
+
+let cart = [];
+
+try {
+    cart = JSON.parse(localStorage.getItem("cozyCafeCart")) || [];
+} catch (error) {
+    cart = [];
+}
+
+
+// PRODUCT IMAGES
+
+const productImages = {
+    "Cappuccino": "css/js/images/menu/cappuccino.jpg",
+    "Cafe Latte": "css/js/images/menu/cafe-latte.jpg",
+    "Americano": "css/js/images/menu/americano.jpg",
+    "Chocolate Mocha": "css/js/images/menu/mocha.jpg",
+    "Butter Croissant": "css/js/images/menu/croissant.jpg",
+    "Chocolate Brownie": "css/js/images/menu/brownie.jpg",
+    "Classic Cheesecake": "css/js/images/menu/cheesecake.jpg",
+    "Chocolate Muffin": "css/js/images/menu/muffin.jpg"
+};
+
+
+// UPDATE CART
+
+function saveCart() {
+    localStorage.setItem("cozyCafeCart", JSON.stringify(cart));
+}
+
+
+// RENDER CART
+
+function displayCart() {
+
+    const container = document.getElementById("cartPageItems");
+
+    const subtotalElement = document.getElementById("cartSubtotal");
+    const totalElement = document.getElementById("cartGrandTotal");
+    const countElement = document.getElementById("navCartCount");
+
+    container.innerHTML = "";
+
+    let subtotal = 0;
+    let itemCount = 0;
+
+    if (cart.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-cart">
+                <div>☕</div>
+                <h3>Your cart feels a little empty!</h3>
+                <p>Let's add some delicious treats to it.</p>
+                <a href="menu.html">Explore Our Menu →</a>
+            </div>
+        `;
+
+        subtotalElement.textContent = "₹0";
+        document.getElementById("deliveryCharge").textContent = "₹0";
+        totalElement.textContent = "₹0";
+        countElement.textContent = "0";
+
+        return;
+    }
+
+
+    cart.forEach((item, index) => {
+
+        subtotal += item.price * item.quantity;
+        itemCount += item.quantity;
+
+        const product = document.createElement("div");
+
+        product.className = "cart-product";
+
+        const image = document.createElement("img");
+
+        image.src = productImages[item.name] || "css/js/images/home/hero-coffee.jpg";
+        image.alt = item.name;
+
+        const details = document.createElement("div");
+        details.className = "cart-product-details";
+
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.textContent = `₹${item.price}`;
+
+        details.append(name, price);
+
+        const controls = document.createElement("div");
+        controls.className = "cart-product-controls";
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.dataset.action = "decrease";
+        minus.dataset.index = index;
+
+        const quantity = document.createElement("span");
+        quantity.textContent = item.quantity;
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.dataset.action = "increase";
+        plus.dataset.index = index;
+
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+        remove.className = "remove-product";
+        remove.dataset.action = "remove";
+        remove.dataset.index = index;
+
+        controls.append(minus, quantity, plus, remove);
+
+        product.append(image, details, controls);
+
+        container.appendChild(product);
+
+    });
+
+
+    // DELIVERY AND TOTAL
+
+    const delivery = subtotal > 0 ? 40 : 0;
+
+    subtotalElement.textContent = `₹${subtotal}`;
+    document.getElementById("deliveryCharge").textContent = `₹${delivery}`;
+    totalElement.textContent = `₹${subtotal + delivery}`;
+
+    countElement.textContent = itemCount;
+
+}
+
+
+// QUANTITY AND REMOVE BUTTONS
+
+document.getElementById("cartPageItems").addEventListener("click", (event) => {
+
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const index = Number(button.dataset.index);
+
+    if (!cart[index]) return;
+
+    if (button.dataset.action === "increase") {
+        cart[index].quantity++;
+    }
+
+    if (button.dataset.action === "decrease") {
+        cart[index].quantity--;
+
+        if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+        }
+    }
+
+    if (button.dataset.action === "remove") {
+        cart.splice(index, 1);
+    }
+
+    saveCart();
+    displayCart();
+
+});
+
+
+// GO TO CHECKOUT
+
+document.getElementById("checkoutBtn").addEventListener("click", () => {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty! Please add some items first.");
+        return;
+    }
+
+    window.location.href = "checkout.html";
+
+});
+
+
+// INITIAL DISPLAY
+
+displayCart();
+
+</script>
+
+</body>
+</html>

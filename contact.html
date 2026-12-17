@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | The Cozy Cafe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        <span class="logo-icon">☕</span>
+        The Cozy <strong>Cafe.</strong>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="cart.html" class="cart-nav-link">
+            Cart <span class="cart-count" id="cartCount">0</span>
+        </a>
+    </nav>
+
+    <a href="menu.html" class="nav-button">Order Now</a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+</header>
+
+
+<!-- CONTACT HERO -->
+
+<section class="contact-hero">
+
+    <div class="contact-hero-content">
+
+        <span class="eyebrow">
+            <span class="eyebrow-line"></span>
+            WE WOULD LOVE TO HEAR FROM YOU
+        </span>
+
+        <h1>Let's Start a <em>Conversation.</em></h1>
+
+        <p>
+            Have a question, a suggestion, or simply want to say hello?
+            We'd love to hear from you. Drop us a message and let's connect.
+        </p>
+
+    </div>
+
+    <div class="contact-hero-image"></div>
+
+</section>
+
+
+<!-- CONTACT INFO -->
+
+<section class="contact-info-section section-padding">
+
+    <div class="center-heading">
+
+        <span class="eyebrow">GET IN TOUCH</span>
+
+        <h2>We Are Always <em>Here For You.</em></h2>
+
+        <p>
+            Visit us, give us a call, or send us a message.
+        </p>
+
+    </div>
+
+
+    <div class="contact-info-grid">
+
+        <div class="contact-info-card">
+
+            <div class="contact-info-icon">📍</div>
+
+            <h3>Visit Us</h3>
+
+            <p>
+                The Cozy Cafe<br>
+                Your City, India
+            </p>
+
+        </div>
+
+
+        <div class="contact-info-card">
+
+            <div class="contact-info-icon">📞</div>
+
+            <h3>Call Us</h3>
+
+            <p>
+                +91 98765 43210<br>
+                Monday – Sunday
+            </p>
+
+        </div>
+
+
+        <div class="contact-info-card">
+
+            <div class="contact-info-icon">✉️</div>
+
+            <h3>Email Us</h3>
+
+            <p>
+                hello@thecozycafe.com<br>
+                We reply within 24 hours.
+            </p>
+
+        </div>
+
+
+        <div class="contact-info-card">
+
+            <div class="contact-info-icon">🕒</div>
+
+            <h3>Opening Hours</h3>
+
+            <p>
+                Monday – Sunday<br>
+                9:00 AM – 10:00 PM
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT FORM -->
+
+<section class="contact-form-section">
+
+    <div class="contact-form-container">
+
+        <div class="contact-form-content">
+
+            <span class="eyebrow">
+                <span class="eyebrow-line"></span>
+                SAY HELLO
+            </span>
+
+            <h2>We'd Love to <em>Hear From You.</em></h2>
+
+            <p>
+                Whether it's feedback, an event enquiry, or just a little
+                coffee conversation, our team is happy to help.
+            </p>
+
+            <div class="contact-small-note">
+                <span>☕</span>
+                <div>
+                    <strong>Good conversations start here.</strong>
+                    <small>Let's make your day a little warmer.</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="contact-form-box">
+
+            <form id="contactForm">
+
+                <div class="contact-input-grid">
+
+                    <div class="contact-field">
+                        <label for="contactName">Your Name</label>
+                        <input type="text" id="contactName"
+                               placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="contact-field full-width">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject"
+                               placeholder="What is this regarding?" required>
+                    </div>
+
+                    <div class="contact-field full-width">
+                        <label for="contactMessage">Your Message</label>
+                        <textarea id="contactMessage" rows="5"
+                                  placeholder="Write your message here..."
+                                  required></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="contact-submit-btn">
+                    Send Message <span>→</span>
+                </button>
+
+                <p class="contact-form-note">
+                    This is a demo contact form. No message is sent to a server.
+                </p>
+
+            </form>
+
+            <div class="contact-success" id="contactSuccess" hidden>
+                <div class="contact-success-icon">✓</div>
+                <h3>Thank You!</h3>
+                <p>Your message has been received in this demo.</p>
+                <button type="button" id="sendAnotherMessage">
+                    Send Another Message
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MAP SECTION -->
+
+<section class="contact-map-section section-padding">
+
+    <div class="center-heading">
+
+        <span class="eyebrow">FIND OUR CAFE</span>
+
+        <h2>Come Say <em>Hello.</em></h2>
+
+        <p>
+            We'd love to welcome you for a warm cup of coffee.
+        </p>
+
+    </div>
+
+    <div class="contact-map-placeholder">
+        <div>
+            <span>☕</span>
+            <h3>The Cozy Cafe</h3>
+            <p>Your City, India</p>
+            <small>Add your cafe's Google Maps location here.</small>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+
+            <a href="index.html" class="logo footer-logo">
+                ☕ The Cozy Cafe.
+            </a>
+
+            <p>
+                A little corner of comfort, crafted with coffee,
+                conversations and love.
+            </p>
+
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Explore</h4>
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="menu.html">Our Menu</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Quick Links</h4>
+
+            <a href="menu.html">Order Coffee</a>
+            <a href="cart.html">My Cart</a>
+            <a href="checkout.html">Checkout</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Visit Us</h4>
+
+            <p>Your City, India</p>
+            <p>hello@thecozycafe.com</p>
+            <p>+91 98765 43210</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>© 2026 The Cozy Cafe. All Rights Reserved.</p>
+
+        <p>Made with ☕ and love.</p>
+
+    </div>
+
+</footer>
+
+
+<script src="css/js/script.js"></script>
+
+<script>
+
+// CONTACT FORM DEMO
+
+const contactForm = document.getElementById("contactForm");
+const contactSuccess = document.getElementById("contactSuccess");
+const sendAnotherMessage = document.getElementById("sendAnotherMessage");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    contactForm.style.display = "none";
+    contactSuccess.hidden = false;
+
+});
+
+sendAnotherMessage.addEventListener("click", function() {
+
+    contactForm.reset();
+    contactSuccess.hidden = true;
+    contactForm.style.display = "block";
+
+});
+
+</script>
+
+</body>
+</html>

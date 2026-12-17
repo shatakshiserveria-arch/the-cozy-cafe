@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reservations | The Cozy Cafe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        <span class="logo-icon">☕</span>
+        <span>The Cozy <strong>Cafe.</strong></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="my-orders.html">My Orders</a>
+        <a href="reservations.html" class="active">Reservations</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <a href="checkout.html" class="nav-button">Order Online ↗</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+    </button>
+
+</header>
+
+
+<!-- RESERVATION HERO -->
+<section class="reservation-hero">
+
+    <div class="reservation-hero-content">
+
+        <span class="reservation-tag">A TABLE JUST FOR YOU</span>
+
+        <h1>Reserve Your <br><span>Cozy Corner.</span></h1>
+
+        <p>
+            Good food, warm conversations and beautiful moments.
+            Reserve your table and let us take care of the rest.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- RESERVATION SECTION -->
+<section class="reservation-section">
+
+    <div class="reservation-info">
+
+        <span class="section-tag">YOUR EXPERIENCE MATTERS</span>
+
+        <h2>Make Yourself <span>At Home.</span></h2>
+
+        <p>
+            Whether it's a coffee date, a family gathering or
+            a special celebration, we'd love to have you here.
+        </p>
+
+        <div class="reservation-detail">
+            <span>☕</span>
+            <div>
+                <h3>Opening Hours</h3>
+                <p>Monday – Sunday</p>
+                <p>9:00 AM – 10:00 PM</p>
+            </div>
+        </div>
+
+        <div class="reservation-detail">
+            <span>♡</span>
+            <div>
+                <h3>Special Moments</h3>
+                <p>Birthdays, dates and little celebrations.</p>
+            </div>
+        </div>
+
+        <div class="reservation-detail">
+            <span>✦</span>
+            <div>
+                <h3>Cozy Atmosphere</h3>
+                <p>Your favourite coffee, food and company.</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- FORM -->
+    <div class="reservation-form-card">
+
+        <div class="reservation-form-heading">
+            <span class="section-tag">BOOK A TABLE</span>
+            <h2>Let's Save You a Seat.</h2>
+            <p>Fill in your details below.</p>
+        </div>
+
+        <form id="reservationForm">
+
+            <div class="reservation-input-row">
+
+                <div class="reservation-field">
+                    <label for="guestName">Full Name *</label>
+                    <input type="text" id="guestName" placeholder="Your name" required>
+                </div>
+
+                <div class="reservation-field">
+                    <label for="guestPhone">Phone Number *</label>
+                    <input type="tel" id="guestPhone" placeholder="Your phone number" pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+
+            </div>
+
+
+            <div class="reservation-field">
+                <label for="guestEmail">Email Address</label>
+                <input type="email" id="guestEmail" placeholder="Your email address">
+            </div>
+
+
+            <div class="reservation-input-row">
+
+                <div class="reservation-field">
+                    <label for="reservationDate">Reservation Date *</label>
+                    <input type="date" id="reservationDate" required>
+                </div>
+
+                <div class="reservation-field">
+                    <label for="reservationTime">Preferred Time *</label>
+                    <select id="reservationTime" required>
+                        <option value="">Select time</option>
+                        <option>09:00 AM</option>
+                        <option>10:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>12:00 PM</option>
+                        <option>01:00 PM</option>
+                        <option>02:00 PM</option>
+                        <option>03:00 PM</option>
+                        <option>04:00 PM</option>
+                        <option>05:00 PM</option>
+                        <option>06:00 PM</option>
+                        <option>07:00 PM</option>
+                        <option>08:00 PM</option>
+                        <option>09:00 PM</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="reservation-field">
+                <label for="guestCount">Number of Guests *</label>
+                <select id="guestCount" required>
+                    <option value="">Select guests</option>
+                    <option>1 Guest</option>
+                    <option>2 Guests</option>
+                    <option>3 Guests</option>
+                    <option>4 Guests</option>
+                    <option>5 Guests</option>
+                    <option>6 Guests</option>
+                    <option>7 Guests</option>
+                    <option>8 Guests</option>
+                </select>
+            </div>
+
+
+            <div class="reservation-field">
+                <label for="specialRequest">Special Request</label>
+                <textarea id="specialRequest" rows="4" placeholder="Any special occasion or request?"></textarea>
+            </div>
+
+
+            <button type="submit" class="reservation-submit-btn">
+                Book My Table <span>↗</span>
+            </button>
+
+            <p class="reservation-note">
+                ♡ We look forward to welcoming you!
+            </p>
+
+            <div id="reservationMessage"></div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">☕</span>
+                <span>The Cozy <strong>Cafe.</strong></span>
+            </a>
+
+            <p>
+                A little corner of comfort, coffee and conversations.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Our Menu</a>
+            <a href="about.html">About Us</a>
+            <a href="reservations.html">Reservations</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Visit Us</h3>
+            <p>Monday – Sunday</p>
+            <p>9:00 AM – 10:00 PM</p>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 The Cozy Cafe. Made with ♡ and coffee.
+    </div>
+
+</footer>
+
+
+<script src="css/js/script.js"></script>
+
+<script>
+
+// RESERVATION FORM
+
+const reservationForm = document.getElementById("reservationForm");
+
+const reservationMessage = document.getElementById("reservationMessage");
+
+const reservationDate = document.getElementById("reservationDate");
+
+// Prevent past dates
+const today = new Date();
+
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+reservationDate.min = localToday;
+
+
+reservationForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const reservation = {
+
+        bookingId: "RES" + Date.now().toString().slice(-6),
+
+        name: document.getElementById("guestName").value.trim(),
+
+        phone: document.getElementById("guestPhone").value.trim(),
+
+        email: document.getElementById("guestEmail").value.trim(),
+
+        date: reservationDate.value,
+
+        time: document.getElementById("reservationTime").value,
+
+        guests: document.getElementById("guestCount").value,
+
+        request: document.getElementById("specialRequest").value.trim(),
+
+        status: "Pending"
+
+    };
+
+
+    let reservations = [];
+
+    try {
+        reservations = JSON.parse(
+            localStorage.getItem("cozyCafeReservations")
+        ) || [];
+    } catch(error) {
+        reservations = [];
+    }
+
+
+    reservations.unshift(reservation);
+
+    localStorage.setItem(
+        "cozyCafeReservations",
+        JSON.stringify(reservations)
+    );
+
+
+    reservationMessage.innerHTML = `
+        <div class="reservation-success">
+            <span>♡</span>
+            <h3>Reservation Request Received!</h3>
+            <p>Your booking ID is <strong>${reservation.bookingId}</strong></p>
+            <p>Thank you, ${reservation.name}! We'll look forward to seeing you.</p>
+            <small>This is a demo booking. Your table is not confirmed yet.</small>
+        </div>
+    `;
+
+
+    reservationForm.reset();
+
+    reservationDate.min = localToday;
+
+});
+
+</script>
+
+</body>
+</html>
